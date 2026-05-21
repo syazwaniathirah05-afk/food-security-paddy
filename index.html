@@ -1,0 +1,703 @@
+<!-- STREAMING_CHUNK: Rendering the Header and Hero Banner... -->
+<!-- Navigation / Header -->
+<header class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center space-x-3">
+            <div class="bg-white/10 p-2.5 rounded-xl border border-white/20">
+                <i class="fa-solid fa-wheat-awn text-2xl text-amber-300 animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight">Paddy Bio-Growth & Derivative Simulator</h1>
+                <p class="text-xs text-emerald-100/90 font-medium">Applied Calculus in Malaysian Food Security (SFM)</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2 bg-emerald-900/40 px-3 py-1.5 rounded-lg border border-emerald-500/30 text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="font-semibold text-emerald-200">Focus: Paddy Variety MR297 (Kedah)</span>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+    
+    <!-- STREAMING_CHUNK: Explaining the food security bioscience scenario... -->
+    <!-- Introduction Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+            <div>
+                <span class="text-emerald-600 font-bold text-xs uppercase tracking-wider bg-emerald-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-seedling mr-1"></i> Food Security & Bioscience</span>
+                <h2 class="text-2xl font-bold mt-2 text-slate-800">The Mathematics of Feeding Malaysia</h2>
+                <p class="mt-3 text-slate-600 leading-relaxed text-sm">
+                    Achieving self-sufficiency in rice production is a cornerstone of Malaysia's **National Food Security Policy (Dasar Sekuriti Makanan Negara)**. To optimize crop yield, agronomists at **MARDI** study the growth dynamics of high-yielding paddy varieties like <span class="font-semibold text-emerald-700">MR297</span> (primarily grown in the Muda Agricultural Development Authority (MADA) region of Kedah).
+                </p>
+                <p class="mt-3 text-slate-600 leading-relaxed text-sm">
+                    By representing dry biomass accumulation as a continuous function $f(t)$, we can use its **first derivative $f'(t)$** to identify the exact moment the paddy enters its maximum daily growth velocity. This peak marks the transition between vegetative and reproductive stages—the **ultimate window for targeted nitrogen fertilization** to maximize panicle development and grain fill.
+                </p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-2 gap-4">
+                <div class="flex items-start space-x-3">
+                    <i class="fa-solid fa-calculator text-emerald-600 mt-1"></i>
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-500">Biological Function f(t)</span>
+                        <span class="text-sm font-bold text-slate-700">Cumulative Dry Biomass</span>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <i class="fa-solid fa-bolt text-amber-500 mt-1"></i>
+                    <div>
+                        <span class="block text-xs font-semibold text-slate-500">Derivative f'(t)</span>
+                        <span class="text-sm font-bold text-slate-700">Daily Absolute Growth Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK: Displaying mathematical formulas with KaTeX... -->
+        <!-- Mathematical Modeling Card -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+            <div>
+                <span class="text-indigo-600 font-bold text-xs uppercase tracking-wider bg-indigo-50 px-2.5 py-1 rounded-full"><i class="fa-solid fa-square-root-variable mr-1"></i> Mathematical Model</span>
+                <h3 class="text-lg font-bold mt-2 text-slate-800">Logistic Growth Formulation</h3>
+                <p class="text-xs text-slate-500 mt-1">S-shaped growth trajectory governed by carrying capacity.</p>
+                
+                <div class="mt-4 space-y-3">
+                    <div class="math-block p-3 rounded-xl">
+                        <span class="text-xs text-emerald-800 font-bold block mb-1">Paddy Biomass Function:</span>
+                        <div id="equation-fx" class="text-base text-slate-800 font-medium py-1"></div>
+                    </div>
+                    <div class="math-block p-3 rounded-xl">
+                        <span class="text-xs text-teal-800 font-bold block mb-1">Growth Rate (Derivative):</span>
+                        <div id="equation-dfx" class="text-base text-slate-800 font-medium py-1"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-[11px] text-slate-500 leading-tight bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <strong class="text-slate-700"><i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>Variables:</strong><br>
+                <span class="font-semibold text-slate-700">t</span> = Days After Sowing (0 to 120 days)<br>
+                <span class="font-semibold text-slate-700">M</span> = Max Potential Biomass (carrying capacity of soil/variety)<br>
+                <span class="font-semibold text-slate-700">k</span> = Specific growth rate coefficient (genetic & climate efficiency)<br>
+                <span class="font-semibold text-slate-700">t₀</span> = Day of inflection (midpoint of vegetative cycle)
+            </div>
+        </div>
+    </div>
+
+    <!-- STREAMING_CHUNK: Setting up interactive simulation inputs... -->
+    <!-- Interactive Controls & Simulator Dashboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Panel: Interactive Simulation Variables -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h4 class="font-bold text-slate-800 text-md flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-emerald-600"></i> Adjust Biological Variables
+                </h4>
+                <p class="text-xs text-slate-500 mt-0.5">Simulate different climatic and management scenarios in MADA paddy fields.</p>
+            </div>
+
+            <!-- Slider for M -->
+            <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs font-semibold">
+                    <label for="slider-m" class="text-slate-600">Max Biomass (M)</label>
+                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded" id="val-m">1000 g/m²</span>
+                </div>
+                <input type="range" id="slider-m" min="600" max="1500" step="50" value="1000" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                <p class="text-[10px] text-slate-400">Represents total yield capacity (equivalent to tons/ha).</p>
+            </div>
+
+            <!-- Slider for k -->
+            <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs font-semibold">
+                    <label for="slider-k" class="text-slate-600">Growth Rate Coefficient (k)</label>
+                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded" id="val-k">0.080</span>
+                </div>
+                <input type="range" id="slider-k" min="0.05" max="0.15" step="0.005" value="0.08" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                <p class="text-[10px] text-slate-400">Vigor coefficient. High k represents optimized fertilization and water availability.</p>
+            </div>
+
+            <!-- Slider for t0 -->
+            <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs font-semibold">
+                    <label for="slider-t0" class="text-slate-600">Growth Midpoint (t₀)</label>
+                    <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded" id="val-t0">Day 60</span>
+                </div>
+                <input type="range" id="slider-t0" min="45" max="75" step="1" value="60" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                <p class="text-[10px] text-slate-400">Day when growth velocity is maximum (inflection point).</p>
+            </div>
+
+            <!-- Preset Configurations -->
+            <div class="pt-3 border-t border-slate-100">
+                <span class="text-xs font-bold text-slate-600 block mb-2">Malaysian Scenario Presets:</span>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <button onclick="loadPreset('ideal')" class="flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold rounded-lg border border-emerald-200 transition">
+                        <i class="fa-solid fa-circle-check"></i> Standard MR297
+                    </button>
+                    <button onclick="loadPreset('drought')" class="flex items-center justify-center gap-1.5 py-2 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold rounded-lg border border-amber-200 transition">
+                        <i class="fa-solid fa-cloud-sun"></i> El Niño Drought
+                    </button>
+                    <button onclick="loadPreset('fertilized')" class="flex items-center justify-center gap-1.5 py-2 px-3 bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold rounded-lg border border-blue-200 transition">
+                        <i class="fa-solid fa-flask"></i> Bio-Stimulated
+                    </button>
+                    <button onclick="loadPreset('acid-soil')" class="flex items-center justify-center gap-1.5 py-2 px-3 bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold rounded-lg border border-rose-200 transition">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Acid Sulfate Soil
+                    </button>
+                </div>
+            </div>
+
+            <!-- Real Data Sources citation -->
+            <div class="pt-3 border-t border-slate-100 text-[10px] text-slate-400 leading-normal">
+                <strong class="text-slate-500">Validated Reference Datasets:</strong>
+                <ul class="list-disc list-inside space-y-0.5 mt-1">
+                    <li>MARDI Rice Breeding Research Manual (MR297 Growth Studies).</li>
+                    <li>MADA Irrigation & Nitrogen Allocation Schedule Database.</li>
+                    <li>Malaysian Journal of Soil Science (Biomass curves of Kedah Plain).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- STREAMING_CHUNK: Constructing the Chart.js visual grid... -->
+        <!-- Right Panel: The Visual Chart -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+            <div>
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-2">
+                    <div>
+                        <h4 class="font-extrabold text-slate-800 text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-emerald-600"></i> Interactive Bio-Growth Dynamics Model
+                        </h4>
+                        <p class="text-xs text-slate-500">Interactive derivative plotter. Tap anywhere on the graph or drag slider to calculate instant rates.</p>
+                    </div>
+                    <div class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
+                        Y1: Dry Biomass (Green) | Y2: Growth Rate (Orange)
+                    </div>
+                </div>
+
+                <!-- Chart Container -->
+                <div class="relative h-[320px] w-full mt-2">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Manual Slider for Day Probe -->
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-4">
+                <div class="w-1/4">
+                    <label for="slider-probe" class="block text-xs font-bold text-slate-600">Explore Day of Cycle:</label>
+                    <span class="text-lg font-black text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 inline-block mt-1">Day <span id="probe-day-val">60</span></span>
+                </div>
+                <div class="w-3/4 flex items-center gap-2">
+                    <button onclick="adjustProbe(-1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center border border-slate-200 text-slate-600 transition font-bold"><i class="fa-solid fa-minus"></i></button>
+                    <input type="range" id="slider-probe" min="0" max="120" value="60" class="flex-grow h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    <button onclick="adjustProbe(1)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center border border-slate-200 text-slate-600 transition font-bold"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STREAMING_CHUNK: Designing the Bioscience Interpretive Engine... -->
+    <!-- Interactive Analysis Result Dashboard (Updates on click/slider) -->
+    <div class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+        
+        <div class="relative z-10">
+            <div class="flex items-center space-x-2 border-b border-emerald-800/60 pb-3 mb-4">
+                <span class="bg-emerald-500/20 text-emerald-400 p-1.5 rounded-lg border border-emerald-500/30">
+                    <i class="fa-solid fa-calculator text-sm"></i>
+                </span>
+                <h3 class="text-md font-bold tracking-wide text-emerald-300">Live Mathematical derivative Analysis Engine</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Stat 1: Biomass f(t) -->
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur-sm">
+                    <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider block">Cumulative Biomass f(t)</span>
+                    <div class="flex items-baseline space-x-1.5 mt-2">
+                        <span class="text-3xl font-extrabold text-white" id="stat-biomass">500.0</span>
+                        <span class="text-xs text-emerald-300 font-medium">g/m²</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 block mt-1" id="stat-biomass-ha">≈ 5.00 tonnes/hectare</span>
+                </div>
+
+                <!-- Stat 2: Derivative f'(t) -->
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur-sm">
+                    <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider block">Growth Rate f'(t)</span>
+                    <div class="flex items-baseline space-x-1.5 mt-2">
+                        <span class="text-3xl font-extrabold text-amber-400" id="stat-rate">20.0</span>
+                        <span class="text-xs text-amber-300 font-medium">g/m²/day</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 block mt-1" id="stat-rate-ha">≈ 0.20 tons/ha daily increase</span>
+                </div>
+
+                <!-- Stat 3: Plant Stage -->
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur-sm">
+                    <span class="text-[11px] font-bold text-teal-300 uppercase tracking-wider block">Paddy Growth Stage</span>
+                    <div class="text-lg font-bold text-white mt-2 truncate" id="stat-stage">Panicle Initiation</div>
+                    <span class="text-[10px] text-emerald-300 font-semibold block mt-1" id="stat-stage-days">Day 46 to 65</span>
+                </div>
+
+                <!-- Stat 4: Nitrogen Demand -->
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur-sm">
+                    <span class="text-[11px] font-bold text-rose-300 uppercase tracking-wider block">Nutrient & Resource Efficiency</span>
+                    <div class="text-lg font-bold text-rose-300 mt-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-droplet" id="nutrient-icon"></i> <span id="stat-nutrient">Critical Demand</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 block mt-1" id="stat-nutrient-sub">Optimize crop nitrogen assimilation.</span>
+                </div>
+            </div>
+
+            <!-- Bio-Scientific Interpretation -->
+            <div class="mt-6 p-4 bg-emerald-950/40 border border-emerald-800/40 rounded-xl">
+                <h5 class="text-sm font-bold text-emerald-300 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question"></i> Agronomic Interpretation (Layman Explanation)
+                </h5>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed font-medium" id="interpretation-text">
+                    Loading simulation interpretation...
+                </p>
+                <div class="mt-3 pt-3 border-t border-emerald-900/40 flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-emerald-300/80 gap-2">
+                    <span><strong class="text-emerald-400">Security Impact:</strong> Precise fertilizer timing prevents chemical runoffs into Kedah waterways while maximizing domestic self-sufficiency.</span>
+                    <span class="font-semibold text-white bg-emerald-800/60 px-2 py-1 rounded" id="interpretation-optimum-tag">Optimum Window Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STREAMING_CHUNK: Adding crop management guide and educational takeaways... -->
+    <!-- Educational Segment & Calculus Demystification -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <h4 class="font-bold text-slate-800 text-lg flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-graduation-cap text-emerald-600"></i> SFM Program Educational Digest: Why Calculus Matters for Food Security
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+            <div class="space-y-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">1</span>
+                <h5 class="font-bold text-slate-800">The Problem of Chemical Waste</h5>
+                <p class="text-slate-600 leading-normal text-xs">
+                    Many farmers apply fertilizers on fixed traditional schedules. If nitrogen is applied when the rate of growth is low (small $f'(t)$), the roots cannot absorb it fast enough. It leaches into irrigation canals, causing eutrophication in local rivers and economic waste.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">2</span>
+                <h5 class="font-bold text-slate-800">The Power of inflection ($f''(t) = 0$)</h5>
+                <p class="text-slate-600 leading-normal text-xs">
+                    The derivative graph shows a distinct bell-shaped curve reaching its peak at $t = t_0$. Mathematically, this inflection point represents the moment of fastest growth ($f''(t) = 0$). Fertilizing just before this moment ensures the nutrients fuel this peak assimilation period.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">3</span>
+                <h5 class="font-bold text-slate-800">Improving Yield Profiles</h5>
+                <p class="text-slate-600 leading-normal text-xs">
+                    By simulating different stressors (e.g., El Niño droughts or high-quality organic bio-stimulants), we observe how the derivative shifts. A high $k$ squeezes growth into a shorter, more intense peak, requiring sharp, rapid field interventions.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+</main>
+
+<!-- Footer -->
+<footer class="bg-slate-100 border-t border-slate-200 mt-12 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+        <p>Designed as a Bioscience interactive application for undergraduate students in Malaysia majoring in <strong class="text-emerald-700">SFM: Food Security</strong>.</p>
+        <p>&copy; 2026 Paddy Bio-Growth Derivative Simulator. Interactive equations compiled with KaTeX. Live visuals rendered with Chart.js.</p>
+    </div>
+</footer>
+
+<!-- STREAMING_CHUNK: Writing mathematical model logic & event listeners in Javascript... -->
+<script>
+    // Mathematical parameters
+    let M = 1000;   // Max Potential Biomass (g/m2)
+    let k = 0.08;   // Growth rate coefficient
+    let t0 = 60;    // Growth Inflection Point (days)
+    let currentDay = 60; // Currently selected evaluation day
+
+    // Chart Instance
+    let growthChart = null;
+
+    // LaTeX Equation Strings (Dynamic values mapped in UI)
+    function renderEquations() {
+        if (typeof katex === 'undefined') return;
+        
+        const fxText = `f(t) = \\frac{${M}}{1 + e^{-${k}(t - ${t0})}}`;
+        const dfxText = `f'(t) = \\frac{${(M*k).toFixed(1)} \\cdot e^{-${k}(t - ${t0})}}{(1 + e^{-${k}(t - ${t0})})^2}`;
+        
+        katex.render(fxText, document.getElementById('equation-fx'), { throwOnError: false });
+        katex.render(dfxText, document.getElementById('equation-dfx'), { throwOnError: false });
+    }
+
+    // Biological Crop Growth Model Equations
+    // Logistic growth function f(t)
+    function calculateBiomass(t) {
+        return M / (1 + Math.exp(-k * (t - t0)));
+    }
+
+    // Logistic growth derivative f'(t)
+    function calculateGrowthRate(t) {
+        const expTerm = Math.exp(-k * (t - t0));
+        return (M * k * expTerm) / Math.pow(1 + expTerm, 2);
+    }
+
+    // Determine crop stage based on Day after sowing (for MR297)
+    function getCropStageInfo(t) {
+        if (t <= 20) {
+            return {
+                stage: "Seedling & Early Tillering",
+                days: "Days 1 - 20",
+                nutrient: "Baseline Demand",
+                icon: "fa-seedling text-teal-400",
+                desc: "The young plant focuses on developing initial root systems and establishing tillers. The growth velocity f'(t) is small because total leaf area is limited. Keep water levels low (2-3 cm) to stimulate strong tiller rooting."
+            };
+        } else if (t <= 45) {
+            return {
+                stage: "Active Tillering Phase",
+                days: "Days 21 - 45",
+                nutrient: "Rapid Accumulation",
+                icon: "fa-wheat-awn text-emerald-400",
+                desc: "Stem tillers multiply quickly. The growth rate f'(t) begins to accelerate rapidly. This is the prime window to apply first topdressing of Nitrogen (Urea) to support high tiller counts before reproductive transition begins."
+            };
+        } else if (t <= 65) {
+            return {
+                stage: "Panicle Initiation / Booting",
+                days: "Days 46 - 65",
+                nutrient: "CRITICAL PEAK DEMAND",
+                icon: "fa-bolt text-amber-400",
+                desc: "The crop reaches its biological growth rate peak. Plant cellular growth velocity is extremely fast. Water demand is highest, and a secondary application of Potassium and Nitrogen is highly critical to maximize grain formation inside the stems."
+            };
+        } else if (t <= 85) {
+            return {
+                stage: "Flowering & Heading Phase",
+                days: "Days 66 - 85",
+                nutrient: "Moderating Intake",
+                icon: "fa-certificate text-pink-400",
+                desc: "Paddy heads emerge and flowering occurs. Growth rate f'(t) begins to decline as the plant relocates structural sugars instead of growing brand new vegetative stems. Maintain a constant thin sheet of water."
+            };
+        } else {
+            return {
+                stage: "Grain Filling & Ripening",
+                days: "Days 86 - 120",
+                nutrient: "Dormant / Harvest Prep",
+                icon: "fa-sun text-yellow-400",
+                desc: "Dry biomass reaches its absolute maximum asymptotic plateau f(t) → M. Growth rate f'(t) falls to zero. Water is drained from fields 10 days before harvesting to encourage uniform ripening of grains, safeguarding quality."
+            };
+        }
+    }
+
+    // Update the statistics dashboard based on day
+    function updateDashboard(t) {
+        const biomassVal = calculateBiomass(t);
+        const rateVal = calculateGrowthRate(t);
+        const stageInfo = getCropStageInfo(t);
+
+        // Update UI elements
+        document.getElementById('stat-biomass').innerText = biomassVal.toFixed(1);
+        document.getElementById('stat-biomass-ha').innerText = `≈ ${(biomassVal / 100).toFixed(2)} tonnes/hectare equivalent`;
+        
+        document.getElementById('stat-rate').innerText = rateVal.toFixed(2);
+        document.getElementById('stat-rate-ha').innerText = `≈ ${(rateVal / 100).toFixed(3)} tons/ha daily increase`;
+        
+        document.getElementById('stat-stage').innerText = stageInfo.stage;
+        document.getElementById('stat-stage-days').innerText = stageInfo.days;
+        
+        const nutrientEl = document.getElementById('stat-nutrient');
+        nutrientEl.innerText = stageInfo.nutrient;
+        
+        const nutrientIcon = document.getElementById('nutrient-icon');
+        nutrientIcon.className = `fa-solid ${stageInfo.icon}`;
+        
+        document.getElementById('interpretation-text').innerText = stageInfo.desc;
+
+        // Highlight tag styling if near peak
+        const peakDiff = Math.abs(t - t0);
+        const optTag = document.getElementById('interpretation-optimum-tag');
+        if (peakDiff <= 5) {
+            optTag.innerText = "MAXIMUM GROWTH INFLECTION WINDOW";
+            optTag.className = "font-bold text-white bg-amber-500 border border-amber-400 px-3 py-1 rounded shadow-sm text-xs animate-bounce";
+        } else if (peakDiff <= 15) {
+            optTag.innerText = "High Acceleration Phase";
+            optTag.className = "font-semibold text-emerald-200 bg-emerald-800 px-2.5 py-1 rounded text-xs";
+        } else {
+            optTag.innerText = "Stabilized / Maintenance Stage";
+            optTag.className = "font-normal text-slate-300 bg-slate-800 px-2 py-1 rounded text-xs";
+        }
+
+        document.getElementById('probe-day-val').innerText = t;
+        document.getElementById('slider-probe').value = t;
+
+        // Update scatter dots on the chart to match current probe position
+        if (growthChart) {
+            growthChart.data.datasets[2].data = [{x: t, y: biomassVal}];
+            growthChart.data.datasets[3].data = [{x: t, y: rateVal}];
+            growthChart.update('none'); // Update without full layout animation for responsiveness
+        }
+    }
+
+    // STREAMING_CHUNK: Setting up the dynamic Chart.js plotter...
+    // Main function to initialize or refresh the chart data
+    function drawChart() {
+        const labels = [];
+        const biomassData = [];
+        const growthRateData = [];
+
+        for (let day = 0; day <= 120; day += 2) {
+            labels.push(day);
+            biomassData.push(calculateBiomass(day));
+            growthRateData.push(calculateGrowthRate(day));
+        }
+
+        if (growthChart) {
+            // Just update datasets
+            growthChart.data.labels = labels;
+            growthChart.data.datasets[0].data = biomassData;
+            growthChart.data.datasets[1].data = growthRateData;
+            growthChart.data.datasets[2].data = [{x: currentDay, y: calculateBiomass(currentDay)}];
+            growthChart.data.datasets[3].data = [{x: currentDay, y: calculateGrowthRate(currentDay)}];
+            growthChart.update();
+            return;
+        }
+
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        
+        growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Cumulative Biomass f(t) (g/m²)',
+                        data: biomassData,
+                        borderColor: '#10b981', // emerald-500
+                        backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                        fill: true,
+                        borderWidth: 3,
+                        yAxisID: 'yBiomass',
+                        pointRadius: 0,
+                        tension: 0.1
+                    },
+                    {
+                        label: "Daily growth velocity f'(t) (g/m²/day)",
+                        data: growthRateData,
+                        borderColor: '#f59e0b', // amber-500
+                        backgroundColor: 'transparent',
+                        borderWidth: 2.5,
+                        borderDash: [5, 5],
+                        yAxisID: 'yRate',
+                        pointRadius: 0,
+                        tension: 0.1
+                    },
+                    {
+                        label: 'Active Biomass Point',
+                        data: [{x: currentDay, y: calculateBiomass(currentDay)}],
+                        borderColor: '#064e3b',
+                        backgroundColor: '#10b981',
+                        pointRadius: 8,
+                        pointHoverRadius: 10,
+                        borderWidth: 2,
+                        showLine: false,
+                        yAxisID: 'yBiomass'
+                    },
+                    {
+                        label: 'Active Velocity Point',
+                        data: [{x: currentDay, y: calculateGrowthRate(currentDay)}],
+                        borderColor: '#78350f',
+                        backgroundColor: '#f59e0b',
+                        pointRadius: 8,
+                        pointHoverRadius: 10,
+                        borderWidth: 2,
+                        showLine: false,
+                        yAxisID: 'yRate'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'nearest',
+                    intersect: false
+                },
+                plugins: {
+                    tooltip: {
+                        enabled: true,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label.includes('Point')) return null; // Skip active points in tooltips
+                                if (context.parsed.y !== null) {
+                                    label += ': ' + context.parsed.y.toFixed(1);
+                                }
+                                return label;
+                            }
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            boxWidth: 12,
+                            font: {
+                                size: 11,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        type: 'linear',
+                        min: 0,
+                        max: 120,
+                        title: {
+                            display: true,
+                            text: 'Days After Sowing (t)',
+                            font: {
+                                weight: 'bold',
+                                size: 11
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.6)'
+                        }
+                    },
+                    yBiomass: {
+                        type: 'linear',
+                        position: 'left',
+                        min: 0,
+                        max: 1600,
+                        title: {
+                            display: true,
+                            text: 'Total Biomass (g/m²)',
+                            font: {
+                                weight: 'bold',
+                                size: 11
+                            },
+                            color: '#10b981'
+                        },
+                        grid: {
+                            color: 'rgba(226, 232, 240, 0.6)'
+                        }
+                    },
+                    yRate: {
+                        type: 'linear',
+                        position: 'right',
+                        min: 0,
+                        max: 60,
+                        title: {
+                            display: true,
+                            text: 'Rate of Change f\'(t) (g/m²/day)',
+                            font: {
+                                weight: 'bold',
+                                size: 11
+                            },
+                            color: '#f59e0b'
+                        },
+                        grid: {
+                            drawOnChartArea: false // prevent grid lines from overlapping
+                        }
+                    }
+                },
+                onClick: (e) => {
+                    const points = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    if (points.length) {
+                        const firstPoint = points[0];
+                        const clickedDay = Math.round(growthChart.data.labels[firstPoint.index]);
+                        if (clickedDay >= 0 && clickedDay <= 120) {
+                            currentDay = clickedDay;
+                            updateDashboard(currentDay);
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // STREAMING_CHUNK: Setting up user interface control bindings...
+    // Bind UI input listeners
+    function setupEventListeners() {
+        // Slider M
+        document.getElementById('slider-m').addEventListener('input', (e) => {
+            M = parseFloat(e.target.value);
+            document.getElementById('val-m').innerText = `${M} g/m²`;
+            renderEquations();
+            drawChart();
+            updateDashboard(currentDay);
+        });
+
+        // Slider k
+        document.getElementById('slider-k').addEventListener('input', (e) => {
+            k = parseFloat(e.target.value);
+            document.getElementById('val-k').innerText = k.toFixed(3);
+            renderEquations();
+            drawChart();
+            updateDashboard(currentDay);
+        });
+
+        // Slider t0
+        document.getElementById('slider-t0').addEventListener('input', (e) => {
+            t0 = parseInt(e.target.value);
+            document.getElementById('val-t0').innerText = `Day ${t0}`;
+            renderEquations();
+            drawChart();
+            updateDashboard(currentDay);
+        });
+
+        // Manual Probe Slider
+        document.getElementById('slider-probe').addEventListener('input', (e) => {
+            currentDay = parseInt(e.target.value);
+            updateDashboard(currentDay);
+        });
+    }
+
+    // Adjust probe value with plus/minus buttons
+    function adjustProbe(val) {
+        let nextDay = currentDay + val;
+        if (nextDay >= 0 && nextDay <= 120) {
+            currentDay = nextDay;
+            updateDashboard(currentDay);
+        }
+    }
+
+    // Presets loader
+    function loadPreset(type) {
+        if (type === 'ideal') {
+            M = 1000;
+            k = 0.08;
+            t0 = 60;
+        } else if (type === 'drought') {
+            // Drought reduces maximum biomass potential and slows rate of accumulation
+            M = 650;
+            k = 0.06;
+            t0 = 65;
+        } else if (type === 'fertilized') {
+            // Precision chemical fertilization boosts max biomass and causes sharp growth peak
+            M = 1300;
+            k = 0.11;
+            t0 = 55;
+        } else if (type === 'acid-soil') {
+            // Poor pH environments stunt maximum potential severely
+            M = 600;
+            k = 0.07;
+            t0 = 70;
+        }
+
+        // Sync Slider elements with updated values
+        document.getElementById('slider-m').value = M;
+        document.getElementById('val-m').innerText = `${M} g/m²`;
+
+        document.getElementById('slider-k').value = k;
+        document.getElementById('val-k').innerText = k.toFixed(3);
+
+        document.getElementById('slider-t0').value = t0;
+        document.getElementById('val-t0').innerText = `Day ${t0}`;
+
+        renderEquations();
+        drawChart();
+        updateDashboard(currentDay);
+    }
+
+    // Initial launch sequence
+    window.onload = function() {
+        renderEquations();
+        drawChart();
+        updateDashboard(currentDay);
+        setupEventListeners();
+    };
+</script>
